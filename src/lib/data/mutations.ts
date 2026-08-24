@@ -9,7 +9,10 @@ const numOrNull = z.preprocess((v) => (v === "" || v == null ? null : Number(v))
 const intOrNull = z.preprocess((v) => (v === "" || v == null ? null : parseInt(String(v), 10)), z.number().int().nullable());
 const textOrNull = z.preprocess((v) => (v === "" || v == null ? null : String(v)), z.string().nullable());
 
-export const ipoFormSchema = z.object({
+// NOT exported: a "use server" file may only export async functions — a zod
+// schema object breaks the module the moment an action is actually invoked
+// (page GETs still render fine, which is why this only surfaces on submit).
+const ipoFormSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().min(1, "Company name is required"),
   sector: z.string().min(1, "Sector is required"),
@@ -46,8 +49,6 @@ export const ipoFormSchema = z.object({
   auditorChangesIn3y: intOrNull,
   contingentLiabilities: numOrNull,
 });
-
-export type IpoFormValues = z.infer<typeof ipoFormSchema>;
 
 export interface FormActionState {
   ok: boolean;
