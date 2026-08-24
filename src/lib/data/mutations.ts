@@ -7,11 +7,13 @@ import { getSupabaseServerClient } from "@/lib/supabase/server-client";
 
 const numOrNull = z.preprocess((v) => (v === "" || v == null ? null : Number(v)), z.number().nullable());
 const intOrNull = z.preprocess((v) => (v === "" || v == null ? null : parseInt(String(v), 10)), z.number().int().nullable());
+const textOrNull = z.preprocess((v) => (v === "" || v == null ? null : String(v)), z.string().nullable());
 
 export const ipoFormSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().min(1, "Company name is required"),
   sector: z.string().min(1, "Sector is required"),
+  businessDescription: textOrNull,
   listingType: z.enum(["mainboard", "sme"]),
   priceBandLow: z.coerce.number().positive(),
   priceBandHigh: z.coerce.number().positive(),
@@ -70,6 +72,7 @@ export async function saveIpoAction(_prev: FormActionState, formData: FormData):
   const ipoPayload = {
     name: v.name,
     sector: v.sector,
+    business_description: v.businessDescription,
     listing_type: v.listingType,
     price_band_low: v.priceBandLow,
     price_band_high: v.priceBandHigh,

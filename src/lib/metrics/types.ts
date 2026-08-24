@@ -46,6 +46,7 @@ export interface PeerValuationData {
 
 export interface IpoInputData {
   sector: string;
+  businessDescription: string | null;
   listingType: "mainboard" | "sme";
   issuePrice: number; // price_band_high — the cap price, used for every valuation calc
   financials: IpoFinancials | null;

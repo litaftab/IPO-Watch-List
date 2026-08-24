@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listIposWithScores } from "@/lib/data/ipos";
 import { IpoCard } from "@/components/ipo-card";
+import { RefreshBar } from "@/components/refresh-bar";
 import { daysUntil } from "@/lib/format-dates";
 
 type ListingFilter = "all" | "mainboard" | "sme";
@@ -15,6 +16,7 @@ export default async function WatchlistPage({
   const filter = (params.filter as ListingFilter) ?? "all";
   const sort = (params.sort as SortKey) ?? "score";
 
+  const loadedAt = new Date().toISOString();
   const items = await listIposWithScores();
   const filtered = filter === "all" ? items : items.filter((i) => i.ipo.listing_type === filter);
   const sorted = [...filtered].sort((a, b) =>
@@ -56,12 +58,21 @@ export default async function WatchlistPage({
         This tracker is made based on personal understanding and basic financial knowledge. Always do your own research before investing.
       </div>
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4.5 py-3">
-        <span className="text-[12.5px] text-muted">
-          {items.length} IPO{items.length === 1 ? "" : "s"} tracked
+      <RefreshBar loadedAt={loadedAt} />
+
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[12px] text-muted-3">
+          {items.length} IPO{items.length === 1 ? "" : "s"} tracked. Don&rsquo;t see one here yet?
         </span>
-        <Link href="/ipo/new" className="rounded-full border border-gold bg-gold px-4 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover">
-          + Add IPO Manually
+        <Link
+          href="/ipo/new"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold bg-gold px-4 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover"
+        >
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add IPO Manually
         </Link>
       </div>
 

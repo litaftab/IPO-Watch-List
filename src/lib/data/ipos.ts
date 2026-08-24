@@ -92,6 +92,7 @@ export async function listIposWithScores(): Promise<IpoWithScore[]> {
   return (ipos as IpoRow[]).map((ipo) => {
     const data: IpoInputData = {
       sector: ipo.sector,
+      businessDescription: ipo.business_description,
       listingType: ipo.listing_type,
       issuePrice: ipo.price_band_high,
       financials: toFinancials(financialsByIpo.get(ipo.id)),
@@ -118,6 +119,7 @@ export async function getIpoWithScore(id: string): Promise<IpoWithScore | null> 
 
   const data: IpoInputData = {
     sector: (ipo as IpoRow).sector,
+    businessDescription: (ipo as IpoRow).business_description,
     listingType: (ipo as IpoRow).listing_type,
     issuePrice: (ipo as IpoRow).price_band_high,
     financials: toFinancials((financials as IpoFinancialsRow | null) ?? undefined),

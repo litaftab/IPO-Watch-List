@@ -20,6 +20,7 @@ create table ipos (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   sector text not null,
+  business_description text,
   listing_type text not null check (listing_type in ('mainboard', 'sme')),
   price_band_low numeric not null,
   price_band_high numeric not null,

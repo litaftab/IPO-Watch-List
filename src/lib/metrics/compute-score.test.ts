@@ -31,6 +31,7 @@ const baseFinancials: IpoInputData["financials"] = {
 
 const fullyLiveData: IpoInputData = {
   sector: "Test Sector",
+  businessDescription: "A test company that does test things.",
   listingType: "mainboard",
   issuePrice: 300,
   financials: baseFinancials,

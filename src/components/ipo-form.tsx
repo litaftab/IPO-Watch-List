@@ -89,6 +89,20 @@ export function IpoForm({ ipo, financials }: { ipo?: IpoRow; financials?: IpoFin
         </div>
       </div>
 
+      <div className="mt-3.5">
+        <label className={labelClass} htmlFor="businessDescription">
+          Business description
+        </label>
+        <textarea
+          id="businessDescription"
+          name="businessDescription"
+          rows={3}
+          defaultValue={ipo?.business_description ?? ""}
+          placeholder="What does this company actually do — revenue mix, cyclicality, competitive position. From the RHP's &quot;Our Business&quot; chapter or your own research."
+          className={`${fieldClass} resize-y`}
+        />
+      </div>
+
       <div className={groupLabelClass}>Financial health &amp; earnings quality</div>
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-4">
         <Field name="dilutedEps" label="Diluted EPS (₹)" type="number" step="any" defaultValue={financials?.diluted_eps} errors={errors} />

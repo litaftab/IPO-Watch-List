@@ -5,6 +5,7 @@ export interface IpoRow {
   id: string;
   name: string;
   sector: string;
+  business_description: string | null;
   listing_type: "mainboard" | "sme";
   price_band_low: number;
   price_band_high: number;

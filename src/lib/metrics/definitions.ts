@@ -53,9 +53,22 @@ const biz: CategoryDef = {
   scored: false,
   metrics: [
     {
+      key: "businessDescription",
+      name: "Business Description",
+      weightInCat: 40,
+      source: "Manually entered",
+      scored: false,
+      compute: (d) => ({
+        raw: null,
+        resultText: d.businessDescription?.trim() ? d.businessDescription.trim() : "Not yet entered",
+        formula: "Free text — what the company actually does, revenue mix, cyclicality",
+        calcText: "No formula: qualitative context, entered from the RHP's \"Our Business\" chapter or your own research",
+      }),
+    },
+    {
       key: "sectorSegment",
       name: "Sector & Listing Segment",
-      weightInCat: 60,
+      weightInCat: 30,
       source: "Company RHP / NSE-BSE issue classification",
       scored: false,
       compute: (d) => ({
@@ -68,7 +81,7 @@ const biz: CategoryDef = {
     {
       key: "revenueScale",
       name: "Revenue Scale",
-      weightInCat: 40,
+      weightInCat: 30,
       source: RHP_FIN,
       scored: false,
       compute: (d) => {
